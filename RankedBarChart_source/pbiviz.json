@@ -1,0 +1,29 @@
+{
+    "visual": {
+        "name": "rankedBarChart",
+        "displayName": "Ranked Bar Chart",
+        "guid": "rankedBarChartBA58762B02B74CF1B1198265AE813C13",
+        "visualClassName": "Visual",
+        "version": "1.0.0.0",
+        "description": "Ranked horizontal bar chart with customizable colors, gradient, typography and delta vs prior period.",
+        "supportUrl": "https://example.com/support",
+        "gitHubUrl": ""
+    },
+    "apiVersion": "5.11.1",
+    "author": {
+        "name": "Sergio",
+        "email": "borisroncattov10@hotmail.com"
+    },
+    "assets": {
+        "icon": "assets/icon.png"
+    },
+    "externalJS": null,
+    "style": "style/visual.less",
+    "capabilities": "capabilities.json",
+    "dependencies": null,
+    "stringResources": [
+        "stringResources/en-US/resources.resjson",
+        "stringResources/pt-PT/resources.resjson"
+    ],
+    "version": "1.0.0.0"
+}

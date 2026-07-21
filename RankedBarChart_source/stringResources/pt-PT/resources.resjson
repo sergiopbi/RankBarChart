@@ -1,0 +1,11 @@
+{
+    "Role_Category": "Categoria",
+    "Role_Value": "Valor",
+    "Role_Delta": "Variação",
+    "Role_Tooltip": "Campos de tooltip",
+    "Card_Layout": "Esquema",
+    "Card_Values": "Valores",
+    "Card_Sort": "Ordenação",
+    "LandingPage_Title": "Gráfico de barras ordenado",
+    "LandingPage_Body": "Adicione um campo de Categoria e de Valor para começar."
+}

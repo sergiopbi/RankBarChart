@@ -1,0 +1,11 @@
+{
+    "Role_Category": "Category",
+    "Role_Value": "Value",
+    "Role_Delta": "Delta",
+    "Role_Tooltip": "Tooltip fields",
+    "Card_Layout": "Layout",
+    "Card_Values": "Values",
+    "Card_Sort": "Sort",
+    "LandingPage_Title": "Ranked bar chart",
+    "LandingPage_Body": "Add a Category and a Value field to get started."
+}

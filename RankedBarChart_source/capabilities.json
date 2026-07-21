@@ -1,0 +1,201 @@
+{
+    "dataRoles": [
+        {
+            "displayName": "Category",
+            "displayNameKey": "Role_Category",
+            "name": "category",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Value",
+            "displayNameKey": "Role_Value",
+            "name": "value",
+            "kind": "Measure"
+        },
+        {
+            "displayName": "Delta",
+            "displayNameKey": "Role_Delta",
+            "name": "delta",
+            "kind": "Measure"
+        },
+        {
+            "displayName": "Tooltip fields",
+            "displayNameKey": "Role_Tooltip",
+            "name": "tooltip",
+            "kind": "Measure"
+        }
+    ],
+    "objects": {
+        "general": {
+            "properties": {
+                "formatString": {
+                    "type": { "formatting": { "formatString": true } }
+                }
+            }
+        },
+        "layoutCard": {
+            "properties": {
+                "barColorMode": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "solid", "displayName": "Solid" },
+                            { "value": "gradient", "displayName": "Gradient (3 colors)" }
+                        ]
+                    }
+                },
+                "barSolidColor": {
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "barGradientStart": {
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "barGradientMid": {
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "barGradientEnd": {
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "barCornerRadius": {
+                    "type": { "numeric": true }
+                },
+                "barThickness": {
+                    "type": { "numeric": true }
+                },
+                "barScaleType": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "linear", "displayName": "Linear (largest = 100%)" },
+                            { "value": "sqrt", "displayName": "Square root (boosts small values)" }
+                        ]
+                    }
+                },
+                "minCategoryHeight": {
+                    "type": { "numeric": true }
+                },
+                "categorySpacing": {
+                    "type": { "numeric": true }
+                },
+                "categoryToBarSpacing": {
+                    "type": { "numeric": true }
+                }
+            }
+        },
+        "valuesCard": {
+            "properties": {
+                "fontFamily": {
+                    "type": { "formatting": { "fontFamily": true } }
+                },
+                "categoryFontSize": {
+                    "type": { "formatting": { "fontSize": true } }
+                },
+                "categoryColor": {
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "wrapCategoryText": {
+                    "type": { "bool": true }
+                },
+                "valueFontSize": {
+                    "type": { "formatting": { "fontSize": true } }
+                },
+                "valueColor": {
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "valueBold": {
+                    "type": { "bool": true }
+                },
+                "valueDisplayUnits": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "none", "displayName": "None" },
+                            { "value": "auto", "displayName": "Auto" },
+                            { "value": "thousands", "displayName": "Thousands (K)" },
+                            { "value": "millions", "displayName": "Millions (M)" },
+                            { "value": "billions", "displayName": "Billions (B)" }
+                        ]
+                    }
+                },
+                "valueUnitDecimals": {
+                    "type": { "numeric": true }
+                },
+                "deltaShow": {
+                    "type": { "bool": true }
+                },
+                "deltaDisplayUnit": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "percent", "displayName": "Percentage" },
+                            { "value": "absolute", "displayName": "Absolute value" }
+                        ]
+                    }
+                },
+                "deltaDirection": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "upGood", "displayName": "Increase is good" },
+                            { "value": "upBad", "displayName": "Increase is bad" }
+                        ]
+                    }
+                },
+                "deltaFontSize": {
+                    "type": { "formatting": { "fontSize": true } }
+                },
+                "deltaPositiveColor": {
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "deltaNegativeColor": {
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "deltaNeutralColor": {
+                    "type": { "fill": { "solid": { "color": true } } }
+                }
+            }
+        },
+        "sortCard": {
+            "properties": {
+                "sortBy": {
+                    "type": {
+                        "enumeration": [
+                            { "value": "valueDesc", "displayName": "Value (high to low)" },
+                            { "value": "valueAsc", "displayName": "Value (low to high)" },
+                            { "value": "categoryAsc", "displayName": "Category (A-Z)" },
+                            { "value": "categoryDesc", "displayName": "Category (Z-A)" }
+                        ]
+                    }
+                }
+            }
+        }
+    },
+    "dataViewMappings": [
+        {
+            "conditions": [
+                {
+                    "category": { "max": 1 },
+                    "value": { "max": 1 },
+                    "delta": { "max": 1 }
+                }
+            ],
+            "categorical": {
+                "categories": {
+                    "for": { "in": "category" },
+                    "dataReductionAlgorithm": { "top": {} }
+                },
+                "values": {
+                    "select": [
+                        { "bind": { "to": "value" } },
+                        { "bind": { "to": "delta" } },
+                        { "for": { "in": "tooltip" } }
+                    ]
+                }
+            }
+        }
+    ],
+    "tooltips": {
+        "supportedTypes": { "default": true, "canvas": true },
+        "supportEnhancedTooltips": true
+    },
+    "supportsLandingPage": true,
+    "supportsKeyboardFocus": true,
+    "supportsHighlight": true,
+    "supportsMultiVisualSelection": true,
+    "privileges": []
+}
