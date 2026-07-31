@@ -1,7 +1,7 @@
 {
   "name": "visual",
   "description": "Ranked horizontal bar chart with customizable colors, gradient, typography and delta vs prior period.",
-  "version": "1.0.0.0",
+  "version": "1.0.0.1",
   "repository": {
     "type": "git",
     "url": "https://github.com/sergiopbi/RankedBarChart.git"

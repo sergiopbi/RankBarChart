@@ -4,9 +4,9 @@
         "displayName": "Ranked Bar Chart",
         "guid": "rankedBarChartBA58762B02B74CF1B1198265AE813C13",
         "visualClassName": "Visual",
-        "version": "1.0.0.0",
+        "version": "1.0.0.1",
         "description": "Ranked horizontal bar chart with customizable colors, gradient, typography and delta vs prior period.",
-        "supportUrl": "https://example.com/support",
+        "supportUrl": "https://github.com/sergiopbi/RankedBarChart/issues",
         "gitHubUrl": ""
     },
     "apiVersion": "5.11.1",
@@ -25,5 +25,5 @@
         "stringResources/en-US/resources.resjson",
         "stringResources/pt-PT/resources.resjson"
     ],
-    "version": "1.0.0.0"
+    "version": "1.0.0.1"
 }

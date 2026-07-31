@@ -125,6 +125,21 @@ export class Visual implements IVisual {
             .append("svg")
             .attr("class", "rbc-svg");
 
+        // Empty-space context menu: the per-row handler further down only fires when
+        // right-clicking an actual bar. Power BI's guidelines require right-click on
+        // empty space within the visual to also show the standard context menu.
+        this.svg.node().addEventListener("contextmenu", (event: MouseEvent) => {
+            if (event.target !== this.svg.node()) {
+                return; // a bar (or its own listener) already handled this
+            }
+            if (this.host.hostCapabilities.allowInteractions === false) {
+                return;
+            }
+            event.preventDefault();
+            const emptySelectionId = this.host.createSelectionIdBuilder().createSelectionId();
+            this.selectionManager.showContextMenu(emptySelectionId, { x: event.clientX, y: event.clientY });
+        });
+
         this.landingPageEl = document.createElement("div");
         this.landingPageEl.className = "rbc-landing-page";
         this.landingPageEl.style.display = "none";
@@ -510,6 +525,9 @@ export class Visual implements IVisual {
 
                 // right-click = native context menu (e.g. "Include"/"Exclude")
                 rowSel.on("contextmenu", (event: MouseEvent, l: RowLayout) => {
+                    if (this.host.hostCapabilities.allowInteractions === false) {
+                        return;
+                    }
                     this.selectionManager.showContextMenu(l.row.selectionId, { x: event.clientX, y: event.clientY });
                     event.preventDefault();
                 });
